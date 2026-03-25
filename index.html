@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇游戏</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>贪吃蛇游戏</h1>
+            <div class="game-stats">
+                <div class="stat-item">
+                    <span class="stat-label">分数:</span>
+                    <span id="score" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">最高分:</span>
+                    <span id="highScore" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">难度:</span>
+                    <span id="currentDifficulty" class="stat-value">普通</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="game-main">
+            <div class="canvas-container">
+                <canvas id="gameCanvas"></canvas>
+                <div id="gameOverlay" class="game-overlay">
+                    <div class="overlay-content">
+                        <h2 id="overlayTitle">贪吃蛇</h2>
+                        <p id="overlayMessage">按空格键或点击开始按钮开始游戏</p>
+                        <div class="game-instructions">
+                            <h3>游戏说明</h3>
+                            <p>使用方向键或 WASD 控制蛇的移动方向</p>
+                            <p>吃到食物可以增加分数和蛇身长度</p>
+                            <p>避免撞到墙壁或自己的身体</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mobile-controls" id="mobileControls">
+                <button class="control-btn" data-direction="up">↑</button>
+                <div class="control-row">
+                    <button class="control-btn" data-direction="left">←</button>
+                    <button class="control-btn" data-direction="down">↓</button>
+                    <button class="control-btn" data-direction="right">→</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="game-footer">
+            <div class="control-buttons">
+                <button id="startBtn" class="btn btn-primary">开始游戏</button>
+                <button id="pauseBtn" class="btn btn-secondary" disabled>暂停</button>
+                <button id="restartBtn" class="btn btn-secondary" disabled>重新开始</button>
+            </div>
+
+            <div class="settings">
+                <div class="setting-group">
+                    <label class="setting-label">难度选择:</label>
+                    <div class="difficulty-buttons">
+                        <button class="btn btn-difficulty" data-difficulty="easy">简单</button>
+                        <button class="btn btn-difficulty active" data-difficulty="normal">普通</button>
+                        <button class="btn btn-difficulty" data-difficulty="hard">困难</button>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <label class="setting-label">音效:</label>
+                    <button id="soundToggle" class="btn btn-toggle active">开</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/snake.js"></script>
+    <script src="js/food.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
